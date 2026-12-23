@@ -1,0 +1,478 @@
+:root {
+    --sky-top: #020111;
+    --sky-bottom: #19163e;
+    --sky-magic-top: #010005;
+    --sky-magic-bottom: #090712;
+    --btn-pink: #ffb6c1;
+    --btn-hover: #ff9fb0;
+    --text-white: #fffdfa;
+    --gold-1: #d4af37;
+    --gold-2: #ffd700;
+    --gold-3: #ffdf00;
+    --gold-4: #fff4e6;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    overflow-x: hidden;
+    overflow-y: auto; /* Allow scrolling if content overflows vertically */
+    background-color: #000;
+    width: 100vw;
+    min-height: 100vh;
+}
+
+/* --- SKY & BACKGROUND --- */
+.sky {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(135deg, var(--sky-top), var(--sky-bottom));
+    transition: background 3s ease-in-out;
+    overflow: hidden;
+}
+
+/* Sky transition is removed to maintain consistent background brightness */
+
+#night-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* --- MUSIC TOGGLE --- */
+.music-toggle {
+    position: fixed;
+    top: clamp(12px, 3vw, 24px);
+    right: clamp(12px, 3vw, 24px);
+    z-index: 100;
+    width: clamp(40px, 9vw, 48px);
+    height: clamp(40px, 9vw, 48px);
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(10, 8, 20, 0.45);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: var(--text-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.music-toggle:hover {
+    background: rgba(10, 8, 20, 0.65);
+    transform: scale(1.08);
+}
+
+.music-icon {
+    width: 50%;
+    height: 50%;
+}
+
+.music-toggle .icon-off { display: none; }
+.music-toggle.is-muted .icon-on { display: none; }
+.music-toggle.is-muted .icon-off { display: block; }
+
+/* --- CENTER CONTENT --- */
+.center-content {
+    position: relative;
+    margin: 0 auto;
+    min-height: 100vh;
+    padding: 50px clamp(12px, 4vw, 24px);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.center-content.reveal-mode {
+    justify-content: flex-start;
+    padding-top: clamp(60px, 10vh, 120px);
+}
+
+/* --- INTRO POLAROID --- */
+.polaroid-card {
+    background-color: #ffffff;
+    padding: clamp(10px, 3vw, 15px);
+    padding-bottom: clamp(25px, 6vw, 40px);
+    border-radius: 6px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4), 0 5px 15px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: clamp(260px, 100%, 650px);
+    margin-bottom: 0; /* Let the layout container handle spacing */
+    z-index: 15;
+    
+    /* Entrance & float animation */
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+    animation: polaroid-entrance 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards,
+               polaroid-float 5s ease-in-out infinite alternate 1.5s;
+    transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.polaroid-card.fade-out {
+    opacity: 0;
+    transform: translateY(-50px) scale(0.9) rotate(5deg) !important;
+    pointer-events: none;
+    animation: none; /* Stops the floating animation */
+}
+
+.polaroid-image-container {
+    width: 100%;
+    aspect-ratio: 3 / 2; /* Landscape aspect ratio */
+    overflow: hidden;
+    border-radius: 4px;
+    border: 1px solid rgba(0,0,0,0.05);
+    background-color: #f5f5f5; /* in case image loads slow */
+}
+
+.polaroid-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.polaroid-text {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    color: #3b3029;
+    margin-top: clamp(15px, 4vw, 25px);
+    text-align: center;
+    line-height: 1;
+}
+
+@keyframes polaroid-entrance {
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(-3deg);
+    }
+}
+
+@keyframes polaroid-float {
+    0% { transform: translateY(0) scale(1) rotate(-3deg); }
+    100% { transform: translateY(-12px) scale(1.02) rotate(-1deg); }
+}
+
+/* --- INTRO LAYOUT --- */
+.intro-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    justify-items: center;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+@media (max-width: 800px) {
+    .intro-layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+        gap: clamp(30px, 8vw, 60px);
+        align-content: center;
+        padding: 40px 0;
+    }
+}
+
+/* --- HEART BUTTON --- */
+.heart-btn {
+    position: relative;
+    width: clamp(160px, 30vw, 260px);
+    height: clamp(160px, 30vw, 260px);
+    background: transparent;
+    color: var(--text-white);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    margin: 0;
+    font-family: 'Outfit', sans-serif;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    animation: heartbeat 2s infinite ease-in-out;
+    outline: none;
+    /* Adding subtle glow directly to button if needed, but SVG shadow is better */
+}
+
+.heart-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    filter: drop-shadow(0 10px 15px rgba(255, 182, 193, 0.5));
+    transition: filter 0.4s ease;
+}
+
+.heart-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 80%;
+    margin-top: -10%; /* Center the text visually in the upper bulge of the heart */
+    pointer-events: none; /* Let clicks pass through to the button */
+    text-shadow: 0 2px 4px rgba(255, 107, 135, 0.4);
+}
+
+.heart-btn:hover {
+    transform: scale(1.08);
+}
+
+.heart-btn:hover .heart-svg {
+    filter: drop-shadow(0 15px 25px rgba(255, 182, 193, 0.8));
+}
+
+.heart-btn .click-me {
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+    font-weight: 300;
+    margin-bottom: 2px;
+    letter-spacing: 1px;
+}
+
+.heart-btn .recipient-name {
+    font-size: clamp(1.1rem, 3.2vw, 1.8rem);
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    15% { transform: scale(1.05); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.05); }
+    60% { transform: scale(1); }
+    100% { transform: scale(1); }
+}
+
+.heart-btn.fade-out {
+    opacity: 0;
+    transform: scale(0) !important;
+    pointer-events: none;
+    animation: none;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* --- BIRTHDAY REVEAL --- */
+#birthday-reveal {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.balloon-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(5px, 2vw, 15px);
+    margin-bottom: 50px;
+    z-index: 11;
+}
+
+.word {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(2px, 1vw, 8px);
+}
+
+.balloon-space {
+    width: clamp(15px, 4vw, 30px);
+}
+
+.balloon-letter {
+    font-family: 'Fredoka', cursive, sans-serif;
+    font-size: clamp(3.5rem, 10vw, 8rem);
+    font-weight: 600;
+    color: transparent;
+    background-image: linear-gradient(to bottom, #fff8b0 0%, #ffd700 30%, #d4af37 70%, #aa8529 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    position: relative;
+    opacity: 0;
+    /* 3D Gold effect using text-shadow */
+    text-shadow: 
+        0px 2px 1px rgba(255,255,255,0.3),
+        0px 4px 5px rgba(170, 133, 41, 0.8),
+        0px 6px 15px rgba(0,0,0,0.4);
+    /* initial transform set in JS for organic effect */
+}
+
+/* The glossy shiny highlight on the balloon */
+.balloon-letter::after {
+    content: attr(data-letter);
+    position: absolute;
+    left: -1px;
+    top: -1px;
+    color: transparent;
+    background: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.4) 20%, transparent 50%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    z-index: 2;
+    text-shadow: none; /* No shadow on highlight */
+}
+
+/* No balloon string styling needed */
+
+@keyframes floating {
+    0% { transform: translateY(0px) rotate(0deg); }
+    33% { transform: translateY(-8px) rotate(2deg); }
+    66% { transform: translateY(4px) rotate(-1deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
+}
+
+.balloon-letter.arrived {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg) !important;
+    transition: all 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* --- GIFT CARD MESSAGE --- */
+.message-container {
+    position: relative;
+    text-align: center;
+    color: #4a3c31; /* Warm dark brown/grey for readability */
+    max-width: 650px;
+    background: linear-gradient(135deg, #fffdfa 0%, #fef5f0 100%);
+    padding: clamp(30px, 6vw, 50px);
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3), inset 0 0 0 8px rgba(212, 175, 55, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    opacity: 0;
+    transform: translateY(50px) scale(0.95);
+    transition: opacity 1.5s ease-out, transform 1.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    z-index: 10;
+}
+
+/* Elegant Ribbon / Bow decoration */
+.message-container::before {
+    content: '';
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 30px;
+    background: 
+        radial-gradient(circle at 30% 50%, transparent 20%, #ffb6c1 21%, #ff9fb0 80%, transparent 81%),
+        radial-gradient(circle at 70% 50%, transparent 20%, #ffb6c1 21%, #ff9fb0 80%, transparent 81%);
+    background-size: 50% 100%;
+    background-repeat: no-repeat;
+    background-position: left, right;
+    filter: drop-shadow(0 3px 5px rgba(0,0,0,0.1));
+    z-index: 11;
+}
+
+/* Ribbon center knot */
+.message-container::after {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 16px;
+    background-color: #ff9fb0;
+    border-radius: 50%;
+    box-shadow: inset 0 -2px 4px rgba(0,0,0,0.1), 0 2px 4px rgba(0,0,0,0.1);
+    z-index: 12;
+}
+
+.message-container.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.main-message {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin-bottom: 25px;
+    line-height: 1.2;
+    color: #c98835; /* Elegant gold-ish brown */
+}
+
+.sub-message {
+    font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+    font-weight: 400;
+    margin-bottom: 20px;
+    line-height: 1.7;
+    color: #5a4b41;
+}
+
+.sub-message.highlight {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    margin-top: 30px;
+    color: #e57373;
+    font-weight: normal;
+}
+
+/* --- MEDIA QUERIES --- */
+@media (max-width: 768px) {
+    .balloon-container {
+        margin-bottom: 30px;
+    }
+}
+
+/* Narrow phones: prevent balloon letters/polaroid from overflowing viewport width */
+@media (max-width: 420px) {
+    .balloon-letter {
+        font-size: clamp(2.2rem, 11vw, 8rem);
+    }
+
+    .polaroid-card {
+        width: clamp(240px, 100%, 650px);
+    }
+}
+
+@media (max-width: 320px) {
+    .balloon-letter {
+        font-size: clamp(1.8rem, 12vw, 8rem);
+    }
+}
+
+/* --- ACCESSIBILITY --- */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+    
+    .sky.magic, .message-container.visible {
+        opacity: 1;
+    }
+    
+    .balloon-letter.arrived {
+        transform: none !important;
+    }
+}

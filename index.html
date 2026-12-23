@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Outfit:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+    <audio id="bg-music" src="assets/audio/birthday-song.mp3" loop preload="auto"></audio>
+    <button id="music-toggle" class="music-toggle" aria-label="Pause music" aria-pressed="true">
+        <svg class="music-icon icon-on" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="6" cy="18" r="3" fill="currentColor"/>
+            <circle cx="17" cy="16" r="3" fill="currentColor"/>
+        </svg>
+        <svg class="music-icon icon-off" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="6" cy="18" r="3" fill="currentColor"/>
+            <circle cx="17" cy="16" r="3" fill="currentColor"/>
+            <line x1="2" y1="2" x2="22" y2="22" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+    </button>
+
+    <div id="sky" class="sky">
+        <canvas id="night-canvas"></canvas>
+    </div>
+
+    <div class="center-content">
+        <div class="intro-layout">
+            <div id="intro-polaroid" class="polaroid-card">
+                <div class="polaroid-image-container">
+                    <img src="assets/images/dana_photo_2.jpeg" alt="Happy Birthday" class="polaroid-image">
+                </div>
+                <div class="polaroid-text">Happy Birthday</div>
+            </div>
+            
+            <button id="start-btn" class="heart-btn">
+                <svg class="heart-svg" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">
+                    <defs>
+                        <radialGradient id="heartGradient" cx="30%" cy="30%" r="70%">
+                            <stop offset="0%" stop-color="#ffe0e5" />
+                            <stop offset="50%" stop-color="#ffb6c1" />
+                            <stop offset="100%" stop-color="#ff6b87" />
+                        </radialGradient>
+                    </defs>
+                    <path fill="url(#heartGradient)" d="M50 90 C 50 90, 0 60, 0 35 C 0 5, 45 10, 50 35 C 55 10, 100 5, 100 35 C 100 60, 50 90, 50 90 Z" />
+                </svg>
+                <div class="heart-content">
+                    <span class="click-me">click me</span>
+                    <span class="recipient-name" id="btn-name"></span>
+                </div>
+            </button>
+        </div>
+            
+        <div id="birthday-reveal" class="hidden">
+                <div id="balloon-container" class="balloon-container">
+                    <!-- Letters injected by JS -->
+                </div>
+                <div id="message-container" class="message-container hidden">
+                    <p class="main-message">
+                        <span id="msg-name-line"></span><br>
+                        I wish you all the happiness in the world.
+                    </p>
+                    <p class="sub-message">May your days always be filled with laughter, your heart with peace, and your life with beautiful moments worth remembering.</p>
+                    <p class="sub-message">May every dream you carry in your heart find its way to you.</p>
+                    <p class="sub-message highlight">You deserve all the beautiful things this world has to offer.</p>
+                </div>
+            </div>
+        </div>
+    <script src="script.js"></script>
+</body>
+</html>
