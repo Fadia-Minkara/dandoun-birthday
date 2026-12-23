@@ -6,8 +6,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Inject RECIPIENT_NAME
     document.title = `Happy Birthday ${RECIPIENT_NAME}`;
-    const btnName = document.getElementById('btn-name');
-    if (btnName) btnName.textContent = RECIPIENT_NAME.toUpperCase();
     const msgNameLine = document.getElementById('msg-name-line');
     if (msgNameLine) msgNameLine.textContent = `Happiest birthday ${RECIPIENT_NAME},`;
 
@@ -38,12 +36,16 @@ function initBackgroundMusic() {
     tryPlay();
 
     // Fallback: start on the very first user interaction, satisfying autoplay policies.
+    // Skip interactions on the toggle button itself - it has its own explicit play/pause handler below,
+    // and letting both fire on the same click raced: play() would resolve, then the click handler
+    // would immediately see "not paused" and pause it again, making the first click look like a no-op.
     const resumeEvents = ['pointerdown', 'keydown', 'touchstart'];
-    const resumeOnInteraction = () => {
+    const resumeOnInteraction = (e) => {
+        if (e.target.closest && e.target.closest('#music-toggle')) return;
         tryPlay();
         resumeEvents.forEach(evt => document.removeEventListener(evt, resumeOnInteraction));
     };
-    resumeEvents.forEach(evt => document.addEventListener(evt, resumeOnInteraction, { once: true, passive: true }));
+    resumeEvents.forEach(evt => document.addEventListener(evt, resumeOnInteraction, { passive: true }));
 
     toggleBtn.addEventListener('click', () => {
         if (music.paused) {
